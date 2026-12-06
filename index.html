@@ -1,54 +1,226 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SCP:MAZE</title>
-    <style>
-        body {
-            background-color: black;
-            color: white;
-            font-family: 'Noto Sans KR', Arial, sans-serif;
-        }
-        .container {
-            width: 80%;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        .logo {
-            display: block;
-            margin: 0 auto;
-            width: 100px; /* 로고 이미지 크기 조절 필요 시 수정 */
-            height: auto;
-        }
-        .screen {
-            
-            margin: 0 auto;
-            width: 200px; /* 로고 이미지 크기 조절 필요 시 수정 */
-            height: auto;
-        }
-        .footer {
-            margin-top: 20px;
-            font-size: 0.8em;
-        }
-        a {
-            color: lightblue;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <img src="logo-w.png" alt="Logo" class="logo">
-        <h1>SCP:MAZE</h1>
-        <p><img src="0.png" class="screen"><img src="1.png" class="screen"><img src="2.png" class="screen"><img src="3.png" class="screen"><img src="4.png" class="screen"></p>
-        <p>SCP 재단의 광대하고 미스터리한 시설을 통해 흥미진진한 여정을 시작하세요. 복잡한 시나리오를 탐험하고, 생존에 영향을 미치는 결정을 내리며, 다양한 SCP의 비밀을 밝혀내세요.</p>
-        <p>탐험하고, 확보하고, 보호하세요.</p>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="개인 중고 물품 판매 목록입니다.">
+  <meta name="theme-color" content="#f3eee4">
 
-        <div class="footer">
-            <p>이 게임은 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko">창작자 표시-동일 조건 변경 허락 4.0 국제 라이선스(Creative Commons Attribution-ShareAlike 4.0 International License)</a>에 따라 라이선스가 부여됩니다.<br>
-            https://scp-wiki.wikidot.com/</p>
-            <p>질문이나 피드백은 <a href="mailto:author@example.com">kgsin7@gmail.com</a>으로 작성자에게 문의해 주세요.</p>
-        </div>
-    </div>
+  <title>판매 목록</title>
+
+  <!-- Tailwind CSS: HTML의 class만 수정해서 디자인을 바꿀 수 있습니다. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#f3eee4'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-paper text-zinc-900 antialiased">
+  <main class="mx-auto w-full max-w-5xl px-5 py-12 sm:px-8 sm:py-16">
+
+    <!-- 안내 -->
+    <header class="border-b border-zinc-400 pb-8">
+      <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">
+        판매 목록
+      </h1>
+
+      <p class="mt-4 max-w-2xl leading-7 text-zinc-700">
+        사용하지 않는 물건을 정리하고 있습니다.<br>
+        관심 있는 물건이나 궁금한 점은 아래 연락처로 편하게 문의해 주세요.
+      </p>
+
+      <!-- 연락처 수정: 이메일과 X 아이디를 변경하세요. -->
+      <div class="mt-5 space-y-1 font-mono text-sm">
+        <p>
+          이메일:
+          <a
+            class="underline decoration-zinc-500 underline-offset-4 hover:decoration-zinc-900"
+            href="mailto:kgsin7@gmail.com"
+          >
+            kgsin7@gmail.com
+          </a>
+        </p>
+
+        <p>
+          X:
+          <a
+            class="underline decoration-zinc-500 underline-offset-4 hover:decoration-zinc-900"
+            href="https://x.com/50won"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            @50won
+          </a>
+        </p>
+      </div>
+    </header>
+
+    <!-- 상품 목록 -->
+    <section class="mt-10" aria-labelledby="items-title">
+      <h2 id="items-title" class="text-2xl font-semibold tracking-tight">
+        판매 중인 물건
+      </h2>
+
+      <p class="mt-2 text-sm text-zinc-600">
+        사진을 누르면 원본 크기로 확인할 수 있습니다.
+      </p>
+
+      <div class="mt-8 space-y-16">
+
+        <!-- 상품 01 시작: 새 상품을 추가할 때 article 전체를 복사하세요. -->
+        <article>
+          <h3 class="mb-4 font-mono text-sm font-semibold">
+            ITEM 01
+          </h3>
+
+          <div class="grid grid-cols-2 gap-2 sm:gap-3">
+            <a href="item/item1-1.jpg" target="_blank">
+              <img
+                class="aspect-[3/4] w-full border border-zinc-400 object-cover"
+                src="item/item1-1.jpg"
+                alt="노을과 화가가 그려진 그림 작품"
+              >
+            </a>
+
+            <a href="item/item1-2.jpg" target="_blank">
+              <img
+                class="aspect-[3/4] w-full border border-zinc-400 object-cover"
+                src="item/item1-2.jpg"
+                alt="그림 작품의 다른 각도"
+                loading="lazy"
+              >
+            </a>
+          </div>
+
+          <div class="mt-4 overflow-x-auto">
+            <table class="w-full min-w-[640px] border-collapse text-left text-sm">
+              <thead>
+                <tr class="border-y border-zinc-500">
+                  <th class="w-1/4 px-3 py-3 font-semibold">제품명</th>
+                  <th class="w-1/6 px-3 py-3 font-semibold">판매 링크</th>
+                  <th class="w-1/5 px-3 py-3 font-semibold">가격</th>
+                  <th class="px-3 py-3 font-semibold">설명</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr class="border-b border-zinc-400 align-top">
+                  <td class="px-3 py-4 font-medium">[보드게임]캔버스</td>
+                  <td class="px-3 py-4">
+                    <a
+                      class="whitespace-nowrap underline decoration-zinc-500 underline-offset-4 hover:decoration-zinc-900"
+                      href="https://www.koreaboardgames.com/product/detail?prdCd=PD2024001955C6BW"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      상품 보기 ↗
+                    </a>
+                  </td>
+                  <td class="px-3 py-4">30,000원</td>
+                  <td class="px-3 py-4 leading-6">
+                    개봉 노플입니다 게임이 너무 예뻐서 구입했는데 같이 할 사람이 없습니다 
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+        <!-- 상품 01 끝 -->
+
+        <!-- 상품 02 시작 -->
+        <article>
+          <h3 class="mb-4 font-mono text-sm font-semibold">
+            ITEM 02
+          </h3>
+
+          <div class="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
+            <a href="item/item2-1.jpg" target="_blank">
+              <img
+                class="aspect-[3/4] w-full border border-zinc-400 object-cover"
+                src="item/item2-1.jpg"
+                alt="수목원 보드게임 상자 앞면"
+                loading="lazy"
+              >
+            </a>
+
+            <a href="item/item2-2.jpg" target="_blank">
+              <img
+                class="aspect-[3/4] w-full border border-zinc-400 object-cover"
+                src="item/item2-2.jpg"
+                alt="수목원 보드게임 구성품"
+                loading="lazy"
+              >
+            </a>
+
+            <a href="item/item2-3.jpg" target="_blank">
+              <img
+                class="aspect-[3/4] w-full border border-zinc-400 object-cover"
+                src="item/item2-3.jpg"
+                alt="수목원 보드게임 구성품 상세"
+                loading="lazy"
+              >
+            </a>
+
+            <a href="item/item2-4.jpg" target="_blank">
+              <img
+                class="aspect-[3/4] w-full border border-zinc-400 object-cover"
+                src="item/item2-4.jpg"
+                alt="수목원 보드게임 상태 상세"
+                loading="lazy"
+              >
+            </a>
+          </div>
+
+          <div class="mt-4 overflow-x-auto">
+            <table class="w-full min-w-[640px] border-collapse text-left text-sm">
+              <thead>
+                <tr class="border-y border-zinc-500">
+                  <th class="w-1/4 px-3 py-3 font-semibold">제품명</th>
+                  <th class="w-1/6 px-3 py-3 font-semibold">판매 링크</th>
+                  <th class="w-1/5 px-3 py-3 font-semibold">가격</th>
+                  <th class="px-3 py-3 font-semibold">설명</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr class="border-b border-zinc-400 align-top">
+                  <td class="px-3 py-4 font-medium">수목원 보드게임</td>
+                  <td class="px-3 py-4">
+                    <a
+                      class="whitespace-nowrap underline decoration-zinc-500 underline-offset-4 hover:decoration-zinc-900"
+                      href="https://search.shopping.naver.com/search/all?query=%EC%88%98%EB%AA%A9%EC%9B%90%20%EB%B3%B4%EB%93%9C%EA%B2%8C%EC%9E%84&amp;prevQuery=%EC%BA%94%EB%B2%84%EC%8A%A4%20%EB%B3%B4%EB%93%9C%EA%B2%8C%EC%9E%84&amp;vertical=search"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      상품 보기 ↗
+                    </a>
+                  </td>
+                  <td class="px-3 py-4">20,000원</td>
+                  <td class="px-3 py-4 leading-6">
+                    개봉하고 3~4회쯤 했습니다 플텍 되어있습니다 
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+        <!-- 상품 02 끝 -->
+
+      </div>
+    </section>
+
+    <footer class="mt-16 border-t border-zinc-400 pt-6 text-xs text-zinc-600">
+      판매가 완료된 물건은 목록에서 삭제합니다.
+    </footer>
+  </main>
 </body>
 </html>
